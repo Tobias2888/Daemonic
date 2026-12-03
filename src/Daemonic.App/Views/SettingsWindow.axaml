@@ -3,6 +3,7 @@
         xmlns:vm="using:Daemonic.App.ViewModels"
         x:Class="Daemonic.App.Views.SettingsWindow"
         x:DataType="vm:SettingsViewModel"
+        Icon="/Assets/daemonic.ico"
         Title="Settings"
         Width="520" SizeToContent="Height" CanResize="False"
         WindowStartupLocation="CenterOwner">

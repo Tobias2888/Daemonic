@@ -3,6 +3,7 @@
         xmlns:vm="using:Daemonic.App.ViewModels"
         x:Class="Daemonic.App.Views.NewServiceWindow"
         x:DataType="vm:NewServiceViewModel"
+        Icon="/Assets/daemonic.ico"
         Title="New service"
         Width="980" Height="680" MinWidth="760" MinHeight="520"
         WindowStartupLocation="CenterOwner">
