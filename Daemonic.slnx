@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/lib/">
     <Project Path="lib/FileLib/FileLib/FileLib.csproj" />
+    <Project Path="lib/LoggerLib/LoggerLib/LoggerLib.csproj" />
   </Folder>
   <Folder Name="/src/">
     <Project Path="src/Daemonic.App/Daemonic.App.csproj" />

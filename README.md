@@ -16,6 +16,7 @@ your password when needed. New system unit files are written to `/etc/systemd/sy
 User units go to `~/.config/systemd/user`.
 
 Favorites and settings are stored in `~/.config/Daemonic/` (`favorites.json`, `settings.json`).
+Application logs are written to `~/.local/share/Daemonic/logs/` (the newest 10 files are kept).
 
 ## Project layout
 
@@ -23,12 +24,13 @@ Favorites and settings are stored in `~/.config/Daemonic/` (`favorites.json`, `s
 | --- | --- |
 | `src/Daemonic.Systemd` | UI-independent library: systemd D-Bus client (`SystemdManager`), journal reader, unit-file writer |
 | `src/Daemonic.App` | Avalonia MVVM desktop app |
-| `lib/FileLib` | Submodule: resolves OS config paths (sudo-aware) |
+| `lib/FileLib` | Submodule: resolves OS config/data paths (sudo-aware) |
+| `lib/LoggerLib` | Submodule: application log files |
 | `tests/Daemonic.Systemd.Tests` | xUnit tests (incl. read-only smoke tests against the local systemd) |
 
 ## Build & run
 
-The project uses [FileLib](https://github.com/BonitoCat/FileLib) as a git submodule, so clone recursively:
+The project uses [FileLib](https://github.com/BonitoCat/FileLib) and [LoggerLib](https://github.com/BonitoCat/LoggerLib) as git submodules, so clone recursively:
 
 ```sh
 git clone --recursive https://github.com/Tobias2888/Daemonic.git

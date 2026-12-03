@@ -25,5 +25,6 @@
   <ItemGroup>
     <ProjectReference Include="..\Daemonic.Systemd\Daemonic.Systemd.csproj" />
     <ProjectReference Include="..\..\lib\FileLib\FileLib\FileLib.csproj" />
+    <ProjectReference Include="..\..\lib\LoggerLib\LoggerLib\LoggerLib.csproj" />
   </ItemGroup>
 </Project>

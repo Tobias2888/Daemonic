@@ -5,6 +5,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Daemonic.App.Services;
 using Daemonic.Systemd;
 
 namespace Daemonic.App.ViewModels;
@@ -104,6 +105,7 @@ public partial class ServiceDetailViewModel : ViewModelBase, IDisposable
     private async Task RunAsync(string action, Func<Task> operation)
     {
         IsBusy = true;
+        AppLog.Info($"{action} {Item.Name} ({Item.Bus})");
         try
         {
             await operation();

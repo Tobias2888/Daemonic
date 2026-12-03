@@ -112,6 +112,8 @@ public partial class SettingsViewModel : ViewModelBase
 
     private void ApplyAndSave()
     {
+        AppLog.Info($"Accent colour set to {_store.Settings.Accent}"
+            + (_store.Settings.Accent == AccentPresets.CustomId ? $" ({_store.Settings.CustomAccent})" : string.Empty));
         AccentPresets.Apply(_store.Settings);
         try
         {

@@ -184,8 +184,10 @@ public partial class MainViewModel : ViewModelBase, IAsyncDisposable
             Select(created);
         }
 
+        AppLog.Info($"Created service {dialog.CreatedName} at {dialog.CreatedPath}");
         if (dialog.Warning is { } warning)
         {
+            AppLog.Warning($"Service {dialog.CreatedName} created, but setup failed: {warning}");
             NotificationRequested?.Invoke(this, new NotificationRequest($"{dialog.CreatedName} created with problems", warning, true));
         }
         else
@@ -238,6 +240,7 @@ public partial class MainViewModel : ViewModelBase, IAsyncDisposable
 
             ApplyFilter();
             RebuildFavorites();
+            AppLog.Debug($"Loaded {_items.Count} {bus.ToString().ToLowerInvariant()} services");
         }
         catch (OperationCanceledException)
         {
@@ -293,6 +296,7 @@ public partial class MainViewModel : ViewModelBase, IAsyncDisposable
     private void ToggleFavorite(ServiceItemViewModel item)
     {
         item.IsFavorite = !item.IsFavorite;
+        AppLog.Info($"{(item.IsFavorite ? "Added" : "Removed")} favorite {item.Name} ({item.Bus})");
         try
         {
             _favorites.Set(item.Bus, item.Name, item.IsFavorite);
@@ -383,6 +387,7 @@ public partial class MainViewModel : ViewModelBase, IAsyncDisposable
 
     private void ReportError(string title, Exception ex)
     {
+        AppLog.Error(title, ex);
         NotificationRequested?.Invoke(this, new NotificationRequest(title, ex.Message, true));
     }
 }

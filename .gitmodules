@@ -1,3 +1,6 @@
 [submodule "lib/FileLib"]
 	path = lib/FileLib
 	url = https://github.com/BonitoCat/FileLib.git
+[submodule "lib/LoggerLib"]
+	path = lib/LoggerLib
+	url = https://github.com/BonitoCat/LoggerLib.git

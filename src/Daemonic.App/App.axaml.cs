@@ -18,6 +18,7 @@ public partial class App : Application
     {
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
+            AppLog.Initialize();
             SettingsStore settings = new();
             AccentPresets.Apply(settings.Settings);
             desktop.MainWindow = new MainWindow
