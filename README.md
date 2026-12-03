@@ -23,11 +23,17 @@ Favorites and settings are stored in `~/.config/Daemonic/` (`favorites.json`, `s
 | --- | --- |
 | `src/Daemonic.Systemd` | UI-independent library: systemd D-Bus client (`SystemdManager`), journal reader, unit-file writer |
 | `src/Daemonic.App` | Avalonia MVVM desktop app |
+| `lib/FileLib` | Submodule: resolves OS config paths (sudo-aware) |
 | `tests/Daemonic.Systemd.Tests` | xUnit tests (incl. read-only smoke tests against the local systemd) |
 
 ## Build & run
 
+The project uses [FileLib](https://github.com/BonitoCat/FileLib) as a git submodule, so clone recursively:
+
 ```sh
+git clone --recursive https://github.com/Tobias2888/Daemonic.git
+# or, in an existing clone:
+git submodule update --init
 dotnet run --project src/Daemonic.App
 dotnet test
 ```

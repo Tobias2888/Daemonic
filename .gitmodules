@@ -1,0 +1,3 @@
+[submodule "lib/FileLib"]
+	path = lib/FileLib
+	url = https://github.com/BonitoCat/FileLib.git

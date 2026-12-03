@@ -10,4 +10,8 @@
     <PackageReference Include="Tmds.DBus.Protocol" Version="0.95.2" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\..\lib\FileLib\FileLib\FileLib.csproj" />
+  </ItemGroup>
+
 </Project>

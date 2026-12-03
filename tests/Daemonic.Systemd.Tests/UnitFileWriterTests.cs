@@ -74,4 +74,16 @@ public class UnitFileWriterTests
         NewServiceSpec spec = Spec() with { Environment = [new KeyValuePair<string, string>("1BAD", "x")] };
         Assert.NotEmpty(UnitFileWriter.Validate(spec));
     }
+
+    [Fact]
+    public void GetUnitDirectory_ResolvesUserAndSystemPaths()
+    {
+        string? xdg = Environment.GetEnvironmentVariable("XDG_CONFIG_HOME");
+        string configHome = string.IsNullOrEmpty(xdg)
+            ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".config")
+            : xdg;
+
+        Assert.Equal(Path.Combine(configHome, "systemd", "user"), UnitFileWriter.GetUnitDirectory(SystemdBus.User));
+        Assert.Equal("/etc/systemd/system", UnitFileWriter.GetUnitDirectory(SystemdBus.System));
+    }
 }

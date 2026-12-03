@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Text;
 using System.Text.RegularExpressions;
+using FileLib;
 
 namespace Daemonic.Systemd;
 
@@ -139,12 +140,7 @@ public static partial class UnitFileWriter
             return "/etc/systemd/system";
         }
 
-        string? configHome = System.Environment.GetEnvironmentVariable("XDG_CONFIG_HOME");
-        if (string.IsNullOrEmpty(configHome))
-        {
-            configHome = Path.Combine(System.Environment.GetFolderPath(System.Environment.SpecialFolder.UserProfile), ".config");
-        }
-        return Path.Combine(configHome, "systemd", "user");
+        return Path.Combine(DirectoryHelper.GetAppConfigDirPath(), "systemd", "user");
     }
 
     /// <summary>
