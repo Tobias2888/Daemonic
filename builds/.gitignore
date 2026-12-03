@@ -1,0 +1,7 @@
+# Build outputs: only keep the folder itself.
+release-assets/*
+!release-assets/.gitkeep
+
+# Downloaded tools and intermediate files of build-releases.sh
+.cache/
+.work/
