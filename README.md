@@ -16,7 +16,7 @@ your password when needed. New system unit files are written to `/etc/systemd/sy
 User units go to `~/.config/systemd/user`.
 
 Favorites and settings are stored in `~/.config/Daemonic/` (`favorites.json`, `settings.json`).
-Application logs are written to `~/.local/share/Daemonic/logs/` (the newest 10 files are kept).
+Application logs are written to `~/.local/share/Daemonic/logs/` (the newest 30 files are kept).
 
 ## Project layout
 

@@ -28,6 +28,8 @@ public static class AppLog
         // Cancelled journal streams and D-Bus calls throw and are caught on purpose; don't log those.
         Logger.LogFirstChance = false;
         Logger.LogToTerminal = true;
+        Logger.AddHeaderInfo("App", "Daemonic");
+        Logger.AddHeaderInfo("Version", AppInfo.Version);
         Logger.CreateFile();
     }
 
