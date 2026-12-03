@@ -18,7 +18,7 @@ public static class AppLog
     public static void Initialize()
     {
         Logger.LogDir = LogDirectory;
-        Logger.KeepLogs = 10;
+        Logger.KeepLogs = 30;
         Logger.LogLevel = LogLevel.Info;
 #if DEBUG
         Logger.LogDebug = true;
@@ -29,7 +29,6 @@ public static class AppLog
         Logger.LogFirstChance = false;
         Logger.LogToTerminal = true;
         Logger.CreateFile();
-        Info($"Daemonic {AppInfo.Version} started (log: {LogDirectory})");
     }
 
     public static void Debug(string message) => Write(LogLevel.Debug, message);
