@@ -13,6 +13,7 @@
         <ScrollViewer Grid.Column="0" Grid.Row="0">
             <StackPanel Margin="20" Spacing="10">
                 <TextBlock Text="New service" FontSize="20" FontWeight="SemiBold" />
+                <TextBlock Classes="muted" FontSize="12"><Run Text="*" Foreground="#E5484D" /><Run Text=" Required" /></TextBlock>
 
                 <Grid ColumnDefinitions="*,*">
                     <ToggleButton Grid.Column="0" Content="System service" HorizontalAlignment="Stretch"
@@ -23,13 +24,13 @@
                                   IsChecked="{Binding IsUserScopeChecked}" />
                 </Grid>
 
-                <TextBlock Text="Name" />
+                <TextBlock><Run Text="Name" /><Run Text=" *" Foreground="#E5484D" /></TextBlock>
                 <TextBox Text="{Binding Name}" PlaceholderText="my-app" />
 
                 <TextBlock Text="Description" />
                 <TextBox Text="{Binding Description}" PlaceholderText="My application" />
 
-                <TextBlock Text="ExecStart (command)" />
+                <TextBlock><Run Text="ExecStart (command)" /><Run Text=" *" Foreground="#E5484D" /></TextBlock>
                 <TextBox Text="{Binding ExecStart}" PlaceholderText="/usr/bin/my-app --port 8080" FontFamily="monospace" />
 
                 <TextBlock Text="Working directory" />
