@@ -10,7 +10,9 @@
 # Usage:
 #   builds/build-releases.sh [version]
 #
-# The version defaults to <Version> in src/Daemonic.App/Daemonic.App.csproj.
+# Without an argument the script shows the last version (<Version> in
+# src/Daemonic.App/Daemonic.App.csproj) and asks for the new one; pressing Enter keeps it.
+# The chosen version is written back to the .csproj. release-assets/ is emptied before building.
 # Set ARCHS to build only some architectures, e.g.  ARCHS="amd64" builds/build-releases.sh
 #
 # Requirements: dotnet SDK, dpkg-deb, makepkg + fakeroot, curl.
@@ -235,14 +237,32 @@ EOF
 
 require dotnet dpkg-deb makepkg fakeroot curl
 
-VERSION="${1:-$(dotnet msbuild "$PROJECT" -getProperty:Version)}"
+LAST_VERSION="$(dotnet msbuild "$PROJECT" -getProperty:Version)"
+if [[ $# -ge 1 ]]; then
+    VERSION="$1"
+elif [[ -t 0 ]]; then
+    log "Last version: $LAST_VERSION"
+    read -r -p "    New version [$LAST_VERSION]: " VERSION
+    VERSION="${VERSION:-$LAST_VERSION}"
+else
+    die "No version given. Pass it as an argument when not running interactively."
+fi
 [[ "$VERSION" =~ ^[0-9][0-9A-Za-z.+~-]*$ ]] || die "Invalid version '$VERSION'"
+
+if [[ "$VERSION" != "$LAST_VERSION" ]]; then
+    # Keep the project's line endings: only the text between the tags is replaced.
+    sed -i -E "s|<Version>[^<]*</Version>|<Version>$VERSION</Version>|" "$PROJECT"
+    log "Updated version in ${PROJECT#"$REPO_ROOT/"}: $LAST_VERSION -> $VERSION"
+fi
 
 [[ -f "$REPO_ROOT/lib/FileLib/FileLib/FileLib.csproj" && -f "$REPO_ROOT/lib/LoggerLib/LoggerLib/LoggerLib.csproj" ]] \
     || die "Submodules are missing. Run: git submodule update --init"
 
-log "Building Daemonic $VERSION for: $ARCHS"
+log "Clearing ${OUTPUT_DIR#"$REPO_ROOT/"}"
 mkdir -p "$OUTPUT_DIR" "$WORK_DIR" "$CACHE_DIR"
+find "$OUTPUT_DIR" -mindepth 1 ! -name .gitkeep -exec rm -rf {} +
+
+log "Building Daemonic $VERSION for: $ARCHS"
 
 for arch in $ARCHS; do
     publish_dir="$WORK_DIR/publish-$arch"
