@@ -147,6 +147,9 @@ public partial class MainViewModel : ViewModelBase, IAsyncDisposable
     private Task RefreshAsync() => LoadAsync();
 
     [RelayCommand]
+    private void ClearSearch() => SearchText = string.Empty;
+
+    [RelayCommand]
     private async Task NewServiceAsync()
     {
         if (ShowNewServiceDialog is null)

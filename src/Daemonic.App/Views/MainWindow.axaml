@@ -63,7 +63,14 @@
         <!-- ============ Service list ============ -->
         <DockPanel Grid.Column="2">
             <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="6" Margin="10">
-                <TextBox Grid.Column="0" Text="{Binding SearchText}" PlaceholderText="Search services…" />
+                <TextBox Grid.Column="0" Text="{Binding SearchText}" PlaceholderText="Search services…">
+                    <TextBox.InnerRightContent>
+                        <Button Content="✕" Command="{Binding ClearSearchCommand}" ToolTip.Tip="Clear search"
+                                Background="Transparent" BorderThickness="0" Padding="8,4" Margin="0,0,4,0" FontSize="11"
+                                VerticalAlignment="Center" VerticalContentAlignment="Center" Focusable="False"
+                                IsVisible="{Binding SearchText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                    </TextBox.InnerRightContent>
+                </TextBox>
                 <ComboBox Grid.Column="1" SelectedIndex="{Binding FilterIndex}" MinWidth="110">
                     <ComboBoxItem Content="All" />
                     <ComboBoxItem Content="Running" />
