@@ -1,22 +1,119 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:Daemonic.App.ViewModels"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        xmlns:views="using:Daemonic.App.Views"
         x:Class="Daemonic.App.Views.MainWindow"
         x:DataType="vm:MainViewModel"
         Icon="/Assets/avalonia-logo.ico"
-        Title="Daemonic.App">
+        Title="Daemonic"
+        Width="1300" Height="820" MinWidth="900" MinHeight="500">
 
-    <Design.DataContext>
-        <!-- This only sets the DataContext for the previewer in an IDE,
-             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
-        <vm:MainViewModel />
-    </Design.DataContext>
+    <Grid ColumnDefinitions="230,Auto,400,Auto,*">
 
-    <TextBox Text="{Binding Greeting}"
-             HorizontalAlignment="Center"
-             VerticalAlignment="Center" />
+        <!-- ============ Sidebar ============ -->
+        <DockPanel Grid.Column="0" Background="{DynamicResource LayerFillColorDefaultBrush}">
+            <StackPanel DockPanel.Dock="Top" Margin="14,14,14,8" Spacing="12">
+                <TextBlock Text="Daemonic" FontSize="22" FontWeight="SemiBold" />
 
+                <Grid ColumnDefinitions="*,*">
+                    <ToggleButton Grid.Column="0" Content="System" HorizontalAlignment="Stretch"
+                                  HorizontalContentAlignment="Center" CornerRadius="4,0,0,4"
+                                  IsChecked="{Binding IsSystemBus}" />
+                    <ToggleButton Grid.Column="1" Content="User" HorizontalAlignment="Stretch"
+                                  HorizontalContentAlignment="Center" CornerRadius="0,4,4,0"
+                                  IsChecked="{Binding IsUserBusChecked}" />
+                </Grid>
+
+                <Button Content="＋ New service" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                        Classes="accent" Command="{Binding NewServiceCommand}" />
+
+                <TextBlock Text="FAVORITES" Classes="section" Margin="0,8,0,0" />
+            </StackPanel>
+
+            <TextBlock DockPanel.Dock="Bottom" Text="{Binding StatusText}" Classes="muted" FontSize="12"
+                       Margin="14,8" TextWrapping="Wrap" />
+
+            <ScrollViewer Margin="6,0">
+                <StackPanel>
+                    <TextBlock Text="Star a service to pin it here." Classes="muted" FontSize="12"
+                               Margin="8,0" TextWrapping="Wrap" IsVisible="{Binding !HasFavorites}" />
+                    <ItemsControl ItemsSource="{Binding Favorites}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:ServiceItemViewModel">
+                                <Button Command="{Binding SelectCommand}" HorizontalAlignment="Stretch"
+                                        HorizontalContentAlignment="Left" Background="Transparent"
+                                        BorderThickness="0" Padding="8,6" ToolTip.Tip="{Binding Description}">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <Ellipse Classes="status" Classes.active="{Binding IsActive}"
+                                                 Classes.failed="{Binding IsFailed}"
+                                                 Classes.transitioning="{Binding IsTransitioning}" />
+                                        <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                                    </StackPanel>
+                                </Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </ScrollViewer>
+        </DockPanel>
+
+        <GridSplitter Grid.Column="1" Width="1" ResizeDirection="Columns"
+                      Background="{DynamicResource DividerStrokeColorDefaultBrush}" />
+
+        <!-- ============ Service list ============ -->
+        <DockPanel Grid.Column="2">
+            <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="6" Margin="10">
+                <TextBox Grid.Column="0" Text="{Binding SearchText}" PlaceholderText="Search services…" />
+                <ComboBox Grid.Column="1" SelectedIndex="{Binding FilterIndex}" MinWidth="110">
+                    <ComboBoxItem Content="All" />
+                    <ComboBoxItem Content="Running" />
+                    <ComboBoxItem Content="Failed" />
+                    <ComboBoxItem Content="Inactive" />
+                    <ComboBoxItem Content="Favorites" />
+                </ComboBox>
+                <Button Grid.Column="2" Content="⟳" ToolTip.Tip="Reload list" Command="{Binding RefreshCommand}" />
+            </Grid>
+            <ProgressBar DockPanel.Dock="Top" IsIndeterminate="True" IsVisible="{Binding IsLoading}" Height="2"
+                         MinHeight="2" />
+
+            <ListBox Classes="services" ItemsSource="{Binding Services}" SelectedItem="{Binding SelectedService}"
+                     Background="Transparent">
+                <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="vm:ServiceItemViewModel">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                            <Ellipse Grid.Column="0" Classes="status" Classes.active="{Binding IsActive}"
+                                     Classes.failed="{Binding IsFailed}"
+                                     Classes.transitioning="{Binding IsTransitioning}" />
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding Name}" FontWeight="SemiBold"
+                                           TextTrimming="CharacterEllipsis" />
+                                <TextBlock Text="{Binding Description}" Classes="muted" FontSize="12"
+                                           TextTrimming="CharacterEllipsis"
+                                           IsVisible="{Binding Description, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                            </StackPanel>
+                            <Button Grid.Column="2" Classes="star" Classes.on="{Binding IsFavorite}"
+                                    Content="{Binding FavoriteGlyph}" Command="{Binding ToggleFavoriteCommand}"
+                                    ToolTip.Tip="Toggle favorite" />
+                        </Grid>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </DockPanel>
+
+        <GridSplitter Grid.Column="3" Width="1" ResizeDirection="Columns"
+                      Background="{DynamicResource DividerStrokeColorDefaultBrush}" />
+
+        <!-- ============ Details ============ -->
+        <Panel Grid.Column="4">
+            <TextBlock Text="Select a service" Classes="muted" HorizontalAlignment="Center"
+                       VerticalAlignment="Center" IsVisible="{Binding Detail, Converter={x:Static ObjectConverters.IsNull}}" />
+            <ContentControl Content="{Binding Detail}">
+                <ContentControl.DataTemplates>
+                    <DataTemplate x:DataType="vm:ServiceDetailViewModel">
+                        <views:ServiceDetailView />
+                    </DataTemplate>
+                </ContentControl.DataTemplates>
+            </ContentControl>
+        </Panel>
+    </Grid>
 </Window>

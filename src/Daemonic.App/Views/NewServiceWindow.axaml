@@ -1,0 +1,91 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Daemonic.App.ViewModels"
+        x:Class="Daemonic.App.Views.NewServiceWindow"
+        x:DataType="vm:NewServiceViewModel"
+        Title="New service"
+        Width="980" Height="680" MinWidth="760" MinHeight="520"
+        WindowStartupLocation="CenterOwner">
+
+    <Grid ColumnDefinitions="*,*" RowDefinitions="*,Auto">
+
+        <!-- Form -->
+        <ScrollViewer Grid.Column="0" Grid.Row="0">
+            <StackPanel Margin="20" Spacing="10">
+                <TextBlock Text="New service" FontSize="20" FontWeight="SemiBold" />
+
+                <Grid ColumnDefinitions="*,*">
+                    <ToggleButton Grid.Column="0" Content="System service" HorizontalAlignment="Stretch"
+                                  HorizontalContentAlignment="Center" CornerRadius="4,0,0,4"
+                                  IsChecked="{Binding IsSystemScope}" />
+                    <ToggleButton Grid.Column="1" Content="User service" HorizontalAlignment="Stretch"
+                                  HorizontalContentAlignment="Center" CornerRadius="0,4,4,0"
+                                  IsChecked="{Binding IsUserScopeChecked}" />
+                </Grid>
+
+                <TextBlock Text="Name" />
+                <TextBox Text="{Binding Name}" PlaceholderText="my-app" />
+
+                <TextBlock Text="Description" />
+                <TextBox Text="{Binding Description}" PlaceholderText="My application" />
+
+                <TextBlock Text="ExecStart (command)" />
+                <TextBox Text="{Binding ExecStart}" PlaceholderText="/usr/bin/my-app --port 8080" FontFamily="monospace" />
+
+                <TextBlock Text="Working directory" />
+                <TextBox Text="{Binding WorkingDirectory}" PlaceholderText="optional" />
+
+                <StackPanel Spacing="10" IsVisible="{Binding IsSystemScope}">
+                    <TextBlock Text="Run as user" />
+                    <TextBox Text="{Binding User}" PlaceholderText="optional, default root" />
+                </StackPanel>
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                    <StackPanel Grid.Column="0" Spacing="6">
+                        <TextBlock Text="Type" />
+                        <ComboBox ItemsSource="{Binding ServiceTypes}" SelectedItem="{Binding ServiceType}"
+                                  HorizontalAlignment="Stretch" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Spacing="6">
+                        <TextBlock Text="Restart" />
+                        <ComboBox ItemsSource="{Binding RestartPolicies}" SelectedItem="{Binding Restart}"
+                                  HorizontalAlignment="Stretch" />
+                    </StackPanel>
+                </Grid>
+
+                <TextBlock Text="Environment (KEY=VALUE per line)" />
+                <TextBox Text="{Binding EnvironmentText}" AcceptsReturn="True" MinHeight="70"
+                         FontFamily="monospace" TextWrapping="NoWrap" />
+
+                <TextBlock Text="WantedBy" />
+                <TextBox Text="{Binding WantedBy}" PlaceholderText="default (multi-user.target / default.target)" />
+
+                <CheckBox Content="Enable (start at boot / login)" IsChecked="{Binding EnableAfterCreate}" />
+                <CheckBox Content="Start now" IsChecked="{Binding StartAfterCreate}" />
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Preview -->
+        <DockPanel Grid.Column="1" Grid.Row="0" Margin="0,20,20,20">
+            <TextBlock DockPanel.Dock="Top" Text="PREVIEW" Classes="section" Margin="0,0,0,4" />
+            <SelectableTextBlock DockPanel.Dock="Top" Text="{Binding TargetPath}" Classes="muted"
+                                 FontFamily="monospace" FontSize="12" Margin="0,0,0,8" TextWrapping="Wrap" />
+            <Border CornerRadius="6" BorderThickness="1" Padding="12"
+                    BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                    Background="{DynamicResource CardBackgroundFillColorSecondaryBrush}">
+                <ScrollViewer HorizontalScrollBarVisibility="Auto">
+                    <SelectableTextBlock Text="{Binding Preview}" FontFamily="monospace" FontSize="13" />
+                </ScrollViewer>
+            </Border>
+        </DockPanel>
+
+        <!-- Footer -->
+        <Grid Grid.Row="1" Grid.ColumnSpan="2" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8" Margin="20,0,20,20">
+            <SelectableTextBlock Grid.Column="0" Text="{Binding ErrorText}" Foreground="#E5484D"
+                                 TextWrapping="Wrap" VerticalAlignment="Center" />
+            <Button Grid.Column="1" Content="Cancel" Command="{Binding CancelCommand}" IsCancel="True" />
+            <Button Grid.Column="2" Content="Create" Classes="accent" Command="{Binding CreateCommand}"
+                    IsDefault="True" />
+        </Grid>
+    </Grid>
+</Window>
