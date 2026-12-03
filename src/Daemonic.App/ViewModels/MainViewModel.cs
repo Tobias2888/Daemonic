@@ -15,6 +15,7 @@ namespace Daemonic.App.ViewModels;
 public partial class MainViewModel : ViewModelBase, IAsyncDisposable
 {
     private readonly FavoritesStore _favorites;
+    private readonly SettingsStore _settings;
     private readonly Dictionary<SystemdBus, SystemdManager> _managers;
     private readonly Dictionary<string, ServiceItemViewModel> _items = new(StringComparer.Ordinal);
     private readonly HashSet<string> _pendingRefresh = new(StringComparer.Ordinal);
@@ -23,9 +24,10 @@ public partial class MainViewModel : ViewModelBase, IAsyncDisposable
     private bool _isFiltering;
     private CancellationTokenSource? _loadCts;
 
-    public MainViewModel(FavoritesStore favorites)
+    public MainViewModel(FavoritesStore favorites, SettingsStore settings)
     {
         _favorites = favorites;
+        _settings = settings;
         _managers = new Dictionary<SystemdBus, SystemdManager>
         {
             [SystemdBus.System] = new SystemdManager(SystemdBus.System),
@@ -115,6 +117,9 @@ public partial class MainViewModel : ViewModelBase, IAsyncDisposable
     /// <summary>Set by the view: shows the dialog and returns true if a service was created.</summary>
     public Func<NewServiceViewModel, Task<bool>>? ShowNewServiceDialog { get; set; }
 
+    /// <summary>Set by the view: shows the settings dialog.</summary>
+    public Func<SettingsViewModel, Task>? ShowSettingsDialog { get; set; }
+
     public Task InitializeAsync() => LoadAsync();
 
     partial void OnIsUserBusChanged(bool value)
@@ -148,6 +153,15 @@ public partial class MainViewModel : ViewModelBase, IAsyncDisposable
 
     [RelayCommand]
     private void ClearSearch() => SearchText = string.Empty;
+
+    [RelayCommand]
+    private async Task OpenSettingsAsync()
+    {
+        if (ShowSettingsDialog is not null)
+        {
+            await ShowSettingsDialog(new SettingsViewModel(_settings, ReportError));
+        }
+    }
 
     [RelayCommand]
     private async Task NewServiceAsync()

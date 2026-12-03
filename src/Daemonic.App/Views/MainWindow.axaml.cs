@@ -32,6 +32,7 @@ public partial class MainWindow : Window
             _viewModel = viewModel;
             viewModel.NotificationRequested += OnNotificationRequested;
             viewModel.ShowNewServiceDialog = ShowNewServiceDialogAsync;
+            viewModel.ShowSettingsDialog = ShowSettingsDialogAsync;
             await viewModel.InitializeAsync();
         }
     }
@@ -54,6 +55,12 @@ public partial class MainWindow : Window
             request.Message,
             request.IsError ? NotificationType.Error : NotificationType.Success,
             request.IsError ? TimeSpan.FromSeconds(8) : TimeSpan.FromSeconds(4)));
+    }
+
+    private async Task ShowSettingsDialogAsync(SettingsViewModel viewModel)
+    {
+        SettingsWindow dialog = new() { DataContext = viewModel };
+        await dialog.ShowDialog(this);
     }
 
     private async Task<bool> ShowNewServiceDialogAsync(NewServiceViewModel viewModel)

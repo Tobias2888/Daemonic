@@ -25,18 +25,7 @@ public sealed class FavoritesStore
         _favorites = Load(_path);
     }
 
-    public static string DefaultPath
-    {
-        get
-        {
-            string? configHome = Environment.GetEnvironmentVariable("XDG_CONFIG_HOME");
-            if (string.IsNullOrEmpty(configHome))
-            {
-                configHome = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".config");
-            }
-            return Path.Combine(configHome, "Daemonic", "favorites.json");
-        }
-    }
+    public static string DefaultPath => Path.Combine(AppPaths.ConfigDirectory, "favorites.json");
 
     public bool IsFavorite(SystemdBus bus, string name) => _favorites[bus].Contains(name);
 
@@ -58,15 +47,7 @@ public sealed class FavoritesStore
             User = _favorites[SystemdBus.User].Order(StringComparer.Ordinal).ToList(),
         };
 
-        string? directory = Path.GetDirectoryName(_path);
-        if (!string.IsNullOrEmpty(directory))
-        {
-            Directory.CreateDirectory(directory);
-        }
-
-        string temp = _path + ".tmp";
-        File.WriteAllText(temp, JsonSerializer.Serialize(file, JsonOptions));
-        File.Move(temp, _path, overwrite: true);
+        AppPaths.WriteAtomically(_path, JsonSerializer.Serialize(file, JsonOptions));
     }
 
     private static Dictionary<SystemdBus, HashSet<string>> Load(string path)

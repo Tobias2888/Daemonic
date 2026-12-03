@@ -13,7 +13,12 @@
         <!-- ============ Sidebar ============ -->
         <DockPanel Grid.Column="0" Background="{DynamicResource LayerFillColorDefaultBrush}">
             <StackPanel DockPanel.Dock="Top" Margin="14,14,14,8" Spacing="12">
-                <TextBlock Text="Daemonic" FontSize="22" FontWeight="SemiBold" />
+                <Grid ColumnDefinitions="*,Auto">
+                    <TextBlock Grid.Column="0" Text="Daemonic" FontSize="22" FontWeight="SemiBold"
+                               VerticalAlignment="Center" />
+                    <Button Grid.Column="1" Content="⚙" ToolTip.Tip="Settings" FontSize="16" Padding="8,2"
+                            Background="Transparent" BorderThickness="0" Command="{Binding OpenSettingsCommand}" />
+                </Grid>
 
                 <Grid ColumnDefinitions="*,*">
                     <ToggleButton Grid.Column="0" Content="System" HorizontalAlignment="Stretch"

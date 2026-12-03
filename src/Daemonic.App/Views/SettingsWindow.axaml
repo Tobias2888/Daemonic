@@ -1,0 +1,48 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Daemonic.App.ViewModels"
+        x:Class="Daemonic.App.Views.SettingsWindow"
+        x:DataType="vm:SettingsViewModel"
+        Title="Settings"
+        Width="520" SizeToContent="Height" CanResize="False"
+        WindowStartupLocation="CenterOwner">
+
+    <StackPanel Margin="20" Spacing="12">
+        <TextBlock Text="Settings" FontSize="20" FontWeight="SemiBold" />
+
+        <TextBlock Text="ACCENT COLOR" Classes="section" Margin="0,8,0,0" />
+        <TextBlock Classes="muted" FontSize="12" TextWrapping="Wrap"
+                   Text="Used for highlighted buttons, toggles and selections. &quot;System&quot; follows your desktop's accent colour." />
+
+        <ListBox Classes="swatches" ItemsSource="{Binding AccentOptions}" SelectedItem="{Binding SelectedAccent}"
+                 Background="Transparent">
+            <ListBox.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <WrapPanel />
+                </ItemsPanelTemplate>
+            </ListBox.ItemsPanel>
+            <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="vm:AccentOptionViewModel">
+                    <StackPanel Spacing="6" Width="70">
+                        <Ellipse Width="34" Height="34" Fill="{Binding Brush}" HorizontalAlignment="Center" />
+                        <TextBlock Text="{Binding Name}" FontSize="12" HorizontalAlignment="Center" />
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <StackPanel Orientation="Horizontal" Spacing="10">
+            <TextBlock Text="Custom color" VerticalAlignment="Center" />
+            <TextBox Text="{Binding CustomHex}" Width="120" FontFamily="monospace" PlaceholderText="#RRGGBB" />
+            <TextBlock Text="Use the form #RRGGBB" Foreground="#E5484D" VerticalAlignment="Center"
+                       IsVisible="{Binding IsCustomHexInvalid}" />
+        </StackPanel>
+
+        <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,8,0,0">
+            <Button Content="Preview" Classes="accent" />
+            <ToggleSwitch IsChecked="True" OnContent="Toggle" OffContent="Toggle" />
+        </StackPanel>
+
+        <Button Content="Close" HorizontalAlignment="Right" Command="{Binding CloseCommand}" IsCancel="True" />
+    </StackPanel>
+</Window>

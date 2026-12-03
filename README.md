@@ -9,12 +9,13 @@ A desktop GUI for managing systemd services on Linux, built with Avalonia 12 and
 - **Journal logs** per service with live follow, priority colouring and copy
 - **Favorites**: star services to pin them in the sidebar and at the top of the list
 - **Create new services** from a form with live unit-file preview
+- **Settings** (⚙): accent colour follows the desktop or uses a preset / custom hex colour
 
 Privileged actions on system services are authorized by **polkit**, so your desktop's polkit agent asks for
 your password when needed. New system unit files are written to `/etc/systemd/system` via `pkexec`.
 User units go to `~/.config/systemd/user`.
 
-Favorites are stored in `~/.config/Daemonic/favorites.json`.
+Favorites and settings are stored in `~/.config/Daemonic/` (`favorites.json`, `settings.json`).
 
 ## Project layout
 

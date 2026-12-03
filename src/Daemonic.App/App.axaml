@@ -35,6 +35,12 @@
             <Setter Property="Foreground" Value="#F5B400" />
         </Style>
 
+        <Style Selector="ListBox.swatches ListBoxItem">
+            <Setter Property="Padding" Value="4,8" />
+            <Setter Property="Margin" Value="2" />
+            <Setter Property="CornerRadius" Value="6" />
+        </Style>
+
         <Style Selector="ListBox.services ListBoxItem">
             <Setter Property="HorizontalContentAlignment" Value="Stretch" />
             <Setter Property="Padding" Value="10,6" />
