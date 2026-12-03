@@ -27,6 +27,7 @@ public static class AppLog
 #endif
         // Cancelled journal streams and D-Bus calls throw and are caught on purpose; don't log those.
         Logger.LogFirstChance = false;
+        Logger.LogToTerminal = true;
         Logger.CreateFile();
         Info($"Daemonic started (log: {LogDirectory})");
     }
