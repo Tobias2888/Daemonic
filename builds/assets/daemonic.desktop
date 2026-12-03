@@ -5,6 +5,7 @@ GenericName=Service Manager
 Comment=Start, stop and inspect systemd services
 Exec=daemonic
 Icon=daemonic
+StartupWMClass=daemonic
 Terminal=false
 Categories=System;Settings;
 Keywords=systemd;service;daemon;journal;log;

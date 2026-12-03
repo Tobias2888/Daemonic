@@ -16,6 +16,8 @@ sealed class Program
     public static AppBuilder BuildAvaloniaApp()
         => AppBuilder.Configure<App>()
             .UsePlatformDetect()
+            // Must match the .desktop file name so the taskbar maps the window to its menu entry and icon.
+            .With(new X11PlatformOptions { WmClass = "daemonic" })
 #if DEBUG
             .WithDeveloperTools()
 #endif
