@@ -3,6 +3,7 @@ using System.ComponentModel;
 using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Controls.Notifications;
+using Daemonic.App.Services;
 using Daemonic.App.ViewModels;
 
 namespace Daemonic.App.Views;
@@ -16,6 +17,7 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        Title = $"Daemonic - {AppInfo.Version}";
     }
 
     protected override async void OnOpened(EventArgs e)

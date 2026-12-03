@@ -29,7 +29,7 @@ public static class AppLog
         Logger.LogFirstChance = false;
         Logger.LogToTerminal = true;
         Logger.CreateFile();
-        Info($"Daemonic started (log: {LogDirectory})");
+        Info($"Daemonic {AppInfo.Version} started (log: {LogDirectory})");
     }
 
     public static void Debug(string message) => Write(LogLevel.Debug, message);
