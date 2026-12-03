@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Daemonic.App/Daemonic.App.csproj" />
+    <Project Path="src/Daemonic.Systemd/Daemonic.Systemd.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Daemonic.Systemd.Tests/Daemonic.Systemd.Tests.csproj" />
+  </Folder>
+</Solution>
